@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #F8F9FA;
+  --color-brand-black: #1A1A1A;
+  --color-brand-orange: #FF4B2B;
+  --color-brand-white: #FFFFFF;
+  --color-brand-pitch: #000000;
+  
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-black);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom continuous animations in CSS as backup/helper */
+@keyframes antiGravityFloat1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-1.5deg);
+  }
+}
+
+@keyframes antiGravityFloat2 {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes antiGravityFloat3 {
+  0%, 100% {
+    transform: translateY(0px) scale(0.95);
+  }
+  50% {
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+
+.animate-float-card {
+  animation: antiGravityFloat1 5s ease-in-out infinite;
+}
+
+.animate-float-pill {
+  animation: antiGravityFloat2 4s ease-in-out infinite;
+}
+
+.animate-float-hero-img {
+  animation: antiGravityFloat3 6s ease-in-out infinite;
+}
+
+/* Smooth custom glassmorphism */
+.glass-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(248, 249, 250, 0.75);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F9FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E7EB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4B2B;
+}
