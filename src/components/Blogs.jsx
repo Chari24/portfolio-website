@@ -3,9 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Sparkles, X } from 'lucide-react';
 import Magnetic from './Magnetic';
 
-export default function Blogs() {
-  const [selectedPost, setSelectedPost] = useState(null);
-
+export default function Blogs({ onReadAll, onReadArticle }) {
   const posts = [
     {
       id: 1,
@@ -103,7 +101,10 @@ export default function Blogs() {
         </div>
         <div>
           <Magnetic strength={0.2}>
-            <button className="text-sm font-sans font-bold text-brand-black hover:text-brand-orange flex items-center gap-1 cursor-pointer transition-colors duration-300">
+            <button 
+              onClick={onReadAll}
+              className="text-sm font-sans font-bold text-brand-black hover:text-brand-orange flex items-center gap-1 cursor-pointer transition-colors duration-300"
+            >
               Read All Articles
               <ArrowUpRight className="w-4 h-4" />
             </button>
@@ -120,7 +121,7 @@ export default function Blogs() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: idx * 0.1 }}
             key={post.id}
-            onClick={() => setSelectedPost(post)}
+            onClick={() => onReadArticle(post)}
             className="group bg-brand-white rounded-[32px] overflow-hidden border border-gray-200/40 p-4 shadow-xl shadow-gray-250/5 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 cursor-pointer"
           >
             {/* Image Wrapper */}
@@ -151,7 +152,7 @@ export default function Blogs() {
               <div 
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedPost(post);
+                  onReadArticle(post);
                 }}
                 className="flex items-center gap-1.5 text-xs font-sans font-bold text-brand-black group-hover:text-brand-orange transition-colors cursor-pointer select-none"
               >
@@ -162,119 +163,6 @@ export default function Blogs() {
           </motion.article>
         ))}
       </div>
-
-      {/* Blog Reading Modal */}
-      <AnimatePresence>
-        {selectedPost && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-brand-pitch/60 backdrop-blur-md overflow-y-auto"
-            onClick={() => setSelectedPost(null)}
-          >
-            <motion.div
-              initial={{ y: 60, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 60, opacity: 0 }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="bg-brand-white w-full max-w-3xl rounded-[36px] overflow-hidden shadow-2xl border border-gray-200/40 relative max-h-[90vh] flex flex-col"
-              onClick={(e) => e.stopPropagation()}
-            >
-              
-              {/* Close button */}
-              <div className="absolute top-6 right-6 z-50">
-                <Magnetic strength={0.15}>
-                  <button 
-                    onClick={() => setSelectedPost(null)}
-                    className="w-10 h-10 bg-brand-white/80 hover:bg-brand-orange backdrop-blur-md border border-gray-200/60 rounded-full flex items-center justify-center text-brand-black hover:text-brand-white shadow-sm transition-all duration-300 cursor-pointer"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </Magnetic>
-              </div>
-
-              {/* Scrollable Container */}
-              <div className="overflow-y-auto flex-grow scrollbar-thin">
-                
-                {/* Header Image banner */}
-                <div className="relative aspect-[21/9] w-full bg-gray-150 overflow-hidden">
-                  <img 
-                    src={selectedPost.img} 
-                    alt={selectedPost.title} 
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-pitch/70 via-brand-pitch/10 to-transparent" />
-                  
-                  {/* Category label */}
-                  <span className="absolute bottom-6 left-8 bg-brand-orange text-brand-white text-[9px] font-sans font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-sm">
-                    {selectedPost.cat}
-                  </span>
-                </div>
-
-                {/* Article Content */}
-                <div className="p-8 md:p-10">
-                  {/* Metadata */}
-                  <div className="flex items-center gap-3 text-xs text-gray-400 font-sans font-semibold mb-4">
-                    <span>{selectedPost.date}</span>
-                    <span className="w-1 h-1 rounded-full bg-gray-300" />
-                    <span>{selectedPost.readTime}</span>
-                  </div>
-
-                  {/* Title & Subtitle */}
-                  <h3 className="font-display font-black text-2xl md:text-3xl text-brand-black tracking-tight leading-tight mb-4">
-                    {selectedPost.title}
-                  </h3>
-                  <p className="text-sm font-sans font-bold text-brand-orange mb-8 leading-relaxed">
-                    {selectedPost.subtitle}
-                  </p>
-
-                  {/* Intro Callout */}
-                  <div className="bg-brand-bg border-l-4 border-brand-orange p-5 rounded-r-2xl mb-8">
-                    <p className="text-sm font-sans font-semibold text-gray-600 leading-relaxed italic">
-                      "{selectedPost.intro}"
-                    </p>
-                  </div>
-
-                  {/* Body Paragraphs */}
-                  <div className="flex flex-col gap-8">
-                    {selectedPost.paragraphs.map((p, idx) => (
-                      <div key={idx}>
-                        <h4 className="font-display font-bold text-lg text-brand-black mb-2.5">
-                          {p.heading}
-                        </h4>
-                        <p className="text-sm font-sans font-medium text-gray-500 leading-relaxed">
-                          {p.text}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                </div>
-
-              </div>
-
-              {/* Modal Footer CTA */}
-              <div className="border-t border-gray-100 p-6 md:px-10 flex items-center justify-between bg-brand-bg/50">
-                <span className="text-xs text-gray-400 font-sans font-bold">Enjoyed reading this?</span>
-                <Magnetic strength={0.12}>
-                  <button 
-                    onClick={() => {
-                      setSelectedPost(null);
-                      const el = document.getElementById('contact');
-                      el?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="bg-brand-black text-brand-white hover:bg-brand-orange hover:shadow-lg hover:shadow-brand-orange/20 px-6 py-3 rounded-full font-sans font-bold text-xs tracking-wider uppercase transition-all duration-300 cursor-pointer"
-                  >
-                    Subscribe for More
-                  </button>
-                </Magnetic>
-              </div>
-
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
     </section>
   );

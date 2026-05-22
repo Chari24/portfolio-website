@@ -3,11 +3,29 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Magnetic from './Magnetic';
 
-export default function Navbar() {
+export default function Navbar({ currentView, setCurrentView }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('Home');
 
   const links = ['Home', 'Services', 'About', 'Projects', 'Blogs', 'Testimonials'];
+
+  const handleNavClick = (link) => {
+    setActiveTab(link);
+    setIsOpen(false);
+    
+    const elementId = link.toLowerCase() === 'home' ? 'hero' : link.toLowerCase();
+    
+    if (currentView !== 'home') {
+      setCurrentView('home');
+      setTimeout(() => {
+        const el = document.getElementById(elementId);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    } else {
+      const el = document.getElementById(elementId);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 glass-nav border-b border-gray-200/40">
@@ -19,11 +37,7 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="flex items-center gap-3 cursor-pointer group"
-          onClick={() => {
-            const el = document.getElementById('home');
-            el?.scrollIntoView({ behavior: 'smooth' });
-            setActiveTab('Home');
-          }}
+          onClick={() => handleNavClick('Home')}
         >
           <div className="w-9 h-9 rounded-full bg-brand-orange flex items-center justify-center text-brand-white font-display font-extrabold text-lg shadow-lg shadow-brand-orange/20 group-hover:scale-110 transition-transform">
             O
@@ -38,11 +52,7 @@ export default function Navbar() {
           {links.map((link) => (
             <Magnetic key={link} strength={0.25}>
               <button
-                onClick={() => {
-                  const el = document.getElementById(link.toLowerCase());
-                  el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  setActiveTab(link);
-                }}
+                onClick={() => handleNavClick(link)}
                 className={`relative px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300 font-sans cursor-pointer ${
                   activeTab === link ? 'text-brand-orange' : 'text-gray-600 hover:text-brand-black'
                 }`}
@@ -68,10 +78,7 @@ export default function Navbar() {
               animate={{ opacity: 1, scale: 1 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                const el = document.getElementById('contact');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={() => handleNavClick('Contact')}
               className="bg-brand-black text-brand-white font-sans font-semibold text-sm px-6 py-3 rounded-full hover:bg-brand-orange hover:shadow-lg hover:shadow-brand-orange/30 transition-all duration-300 flex items-center gap-1.5 group cursor-pointer"
             >
               Contact Me
@@ -105,12 +112,7 @@ export default function Navbar() {
               {links.map((link) => (
                 <button
                   key={link}
-                  onClick={() => {
-                    const el = document.getElementById(link.toLowerCase());
-                    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    setActiveTab(link);
-                    setIsOpen(false);
-                  }}
+                  onClick={() => handleNavClick(link)}
                   className={`text-left font-display font-semibold text-lg py-1 border-b border-gray-50 transition-colors ${
                     activeTab === link ? 'text-brand-orange' : 'text-brand-black'
                   }`}
@@ -119,11 +121,7 @@ export default function Navbar() {
                 </button>
               ))}
               <button
-                onClick={() => {
-                  const el = document.getElementById('contact');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                  setIsOpen(false);
-                }}
+                onClick={() => handleNavClick('Contact')}
                 className="w-full bg-brand-black text-brand-white py-3.5 rounded-full font-sans font-bold text-sm tracking-wide text-center mt-2 hover:bg-brand-orange transition-colors cursor-pointer"
               >
                 Contact Me
